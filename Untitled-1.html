@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SARAMINE SAM — Haircut Booking</title>
+    <meta name="description" content="Book your next haircut with our stylists. Clean, simple, and fast." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="app-pro with-sidebar">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="MAROUAN SHOOP Home">
+                <img class="brand-logo" src="Capture d’écran 2025-08-13 182049.png" width="50" height="50"
+                    alt="MAROUAN SHOOP logo" />
+                <span class="brand-text">MAROUAN SHOOP</span>
+            </a>
+            <nav class="nav">
+                <a href="#services">Services</a>
+                <a href="#stylists">Stylists</a>
+                <a href="#booking" class="btn btn-primary btn-sm">Book now</a>
+            </nav>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <h1>Look sharp. Feel seen.</h1>
+                    <p>Book with a stylist who gets your vibe — classic cuts, skin fades, color, and beard care.</p>
+                    <a href="#booking" class="btn btn-primary btn-lg">Book a slot</a>
+                    <p class="subtle">Open Mon–Sat, 9:00–19:00</p>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-card">
+                        <div class="hero-card-top">
+                            <span class="pill">Popular</span>
+                            <h3>Skin Fade</h3>
+                            <p>Precision blend with clean finish.</p>
+                        </div>
+                        <div class="hero-card-bottom">
+                            <strong>45 min</strong>
+                            <span>Available today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stylists" class="section alt">
+            <div class="container">
+                <h2>Stylists</h2>
+                <p class="section-intro">Choose the pro who matches your style and schedule.</p>
+                <div class="grid cards" id="stylistsGrid" role="list">
+                    <!-- Populated by JS from stylists data -->
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="section">
+            <div class="container">
+                <h2>Book your appointment</h2>
+                <p class="section-intro">Pick a service, stylist, and time. We’ll confirm instantly.</p>
+
+                <form id="bookingForm" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="name">Full name</label>
+                            <input id="name" name="name" type="text" autocomplete="name" required />
+                            <small class="error" id="nameError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" autocomplete="email" required />
+                            <small class="error" id="emailError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">Phone</label>
+                            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                                placeholder="+212 6 12 34 56 78" required />
+                            <small class="error" id="phoneError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="service">Service</label>
+                            <select id="service" name="service" required>
+                                <!-- Populated by JS -->
+                            </select>
+                            <small class="hint">Duration updates available slots automatically.</small>
+                            <small class="error" id="serviceError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="stylist">Stylist</label>
+                            <select id="stylist" name="stylist" required>
+                                <!-- Populated by JS -->
+                            </select>
+                            <small class="error" id="stylistError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="date">Date</label>
+                            <input id="date" name="date" type="date" required />
+                            <small class="error" id="dateError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="time">Time</label>
+                            <select id="time" name="time" required>
+                                <option value="">Select a time</option>
+                                1 <option value="9:00 AM">9:00 AM</option>
+                                <option value="9:30 AM">9:30 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="12:30 PM">12:30 PM</option>
+                                <option value="1:00 PM">1:00 PM</option>
+                                <option value="1:30 PM">1:30 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                            </select>
+                            <small class="error" id="time"></small>
+                        </div>
+
+                        <div class="form-field form-field--full">
+                            <label for="notes">Notes (optional)</label>
+                            <textarea id="notes" name="notes" rows="3"
+                                placeholder="Tell us about your hair goals or sensitivities."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Confirm booking</button>
+                        <button type="reset" class="btn btn-ghost" id="resetForm">Reset</button>
+                    </div>
+                </form>
+
+                <div class="slots-meta" id="slotsMeta" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="appointments" class="section alt">
+            <div class="container">
+                <h2>Your appointments</h2>
+                <p class="section-intro">Manage upcoming bookings saved on this device.</p>
+                <div id="appointmentsList" class="list">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>SARAMINE SAM</strong>
+                <p>Rabat-Salé-Kénitra, MA</p>
+                <p>Mon–Sat: 09:00–19:00</p>
+            </div>
+            <div>
+                <p><strong>Contact</strong></p>
+                <p><a href="tel:+212600000000">+212 6 00 00 00 00</a></p>
+                <p><a href="mailto:hello@chopandcharm.example">hello@chopandcharm.example</a></p>
+            </div>
+            <div>
+                <p><strong>Follow</strong></p>
+                <p><a href="#" aria-disabled="true">Instagram</a> · <a href="#" aria-disabled="true">TikTok</a></p>
+            </div>
+        </div>
+        <div class="subfooter">© <span id="year"></span> SARAMINE SAM. All rights reserved.</div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
